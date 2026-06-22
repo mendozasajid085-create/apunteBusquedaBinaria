@@ -21,7 +21,7 @@ BusquedaBinaria(A[],ini, fin, buscado){
 ```
 
 ---
-### Conteo de celdas
+## Conteo de celdas
 ##### En el peor de los casos que se utilice llamadas recursivas se usaran osea (tam>1):
 	5 de variables (A[],ini, fin, buscado, mitad)
 	1 de llamado BusquedaBinaria () en el return
@@ -39,3 +39,70 @@ $$
 6Log_2(tam)+5
 $$
 ---
+### Conteo de operaciones:
+* Cuando tam=1  -----> 1 operacion.
+* Cuando tam>1:
+	1+Operaciones (tam/2)
+		1+1+Operaciones(tam/4)
+	Osea: $$ Log_2(tam)+1 $$
+---
+#### BusquedaSecuencial
+```
+BusqSecual(A,tam,buscado){
+//Caso Base
+	if(tam==1){
+		if(A[0]==buscado){
+			return 0;
+		}else
+			return -1;	
+//Caso Recursivo
+	}else if(A[tam-1]==buscado){
+		return tam-1;
+	}else
+		return BusqSecual(A[], tam-1, buscado);
+}
+```
+Conteo de operaciones en BuscSecual:
+* Cuando tam=1 ------> 1
+* Cuando tam>1:
+	1+Operaciones(tam-1)
+		1+Operaciones(tam-2)
+	Osea: $$ $$
+En este caso no es necesario pre-ordenar el arreglo.
+---
+La complejidad nos ayuda a decidir de cual algoritmo usaremos para realizar cierta acción, dependiendo de el numero de datos.
+
+
+---
+# Tarea Búsqueda Terciaria
+Y analizar la busqueda terciaria comparandola con la binaria.
+
+---
+## Algoritmo recursivo
+Palindormo;
+```
+Palindromo(A[], ini, fin){
+	if (ini==fin)||(A[fin]<A[ini]){
+		return True;
+	}else if(A[ini]==A[fin]){
+		return Palindromo(A[], ini+1, fin-1)
+	}else
+		return False;
+}
+```
+#### Conteo de Celdas:
+* Cuando tamPalabra=1-------->1,0
+	3 celdas de variables.
+* Cuando tamPalabra>1:
+	3 celdas de variables y 1 de la llamada a Palindromo()
+Osea:
+	4 + celdas(tamPalabra-2)
+		4+4+celdas(tamPalabra-4)
+			4+4+4+celdas(tamPalabra-6)
+Osea:
+	$$4_1+celdas(tamPalabra-2i)$$
+Cuando tamPalabra es 0 o 1:
+Cuando es 0: 2 tamPalabra+3
+Cuando es 1: 2 tamPalabra
+
+### Conteo de operaciones:
